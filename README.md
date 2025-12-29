@@ -330,8 +330,8 @@ Mọi đóng góp đều được chào đón! Hãy:
 ## 👨‍💻 Tác Giả
 
 **Your Name**
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: your.email@example.com
+- GitHub: [@quandangiu](https://github.com/quandangiu)
+- Email: quandinh3011@gmail.com
 
 ## 📄 License
 
