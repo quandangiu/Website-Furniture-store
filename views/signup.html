@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/2957a3e930.js" crossorigin="anonymous"></script>
+    <title>Document</title>
+
+    <style>
+        form {
+   width: 400px;
+   margin: 0 auto;
+   background-color: #fff;
+   padding: 20px;
+   border-radius: 5px;
+   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+     
+     
+ }
+ .form-group {
+   display: flex;
+   align-items: center;
+ }
+ 
+ .form-group input {
+   flex: 1;
+   margin-right: 10px;
+ }
+
+.form-group i {
+   font-size: 20px;
+   margin-bottom: 10px;
+ }
+
+ #quenmk {
+   text-decoration: underline;
+   color: #000;
+   font-size: small;
+   float: right;
+ }
+ #quenmk:hover {
+   color: blueviolet;
+ }
+ 
+ 
+ 
+h1 {
+   text-align: center;
+   font-size: 24px;
+   margin-top: 0;
+   position: relative;
+   animation: move 2s ease-in-out infinite alternate;
+ }
+ 
+
+ label {
+   display: block;
+   margin-bottom: 10px;
+   font-size: 16px;
+   font-weight: bold;
+ }
+ 
+ input[type="text"],
+ input[type="password"],
+ input[type="email"],
+ input[type="tel"] {
+   display: block;
+   width: 100%;
+   padding: 10px;
+   font-size: 16px;
+   border-radius: 5px;
+   border: 1px solid #ccc;
+   box-sizing: border-box;
+   margin-bottom: 20px;
+ }
+ 
+ input[type="submit"] {
+   background-color: #000;
+   color: #fff;
+   padding: 10px 20px;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 16px;
+   text-align: center;
+   margin-left: 140px;
+ }
+ 
+ input[type="submit"]:hover {
+   background-color: #333;
+   transform: scale(1.1);
+   transition: all 0.2s ease-in-out;
+ }
+ 
+ .login-buttons {
+   display: flex;
+   justify-content: center;
+ }
+ 
+ .login-buttons button {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border: none;
+   border-radius: 5px;
+   color: #fff;
+   font-size: 16px;
+   padding: 10px 20px;
+   margin: 0 10px;
+   cursor: pointer;
+ }
+ 
+ .facebook {
+   background-color: #3b5998;
+ }
+ .facebook:hover{
+   background-color: #517ad1;
+   transform: scale(1.1);
+   transition: all 0.2s ease-in-out;
+ }
+ 
+ .instagram {
+   background-color: #c13584;
+ }
+ .instagram:hover{
+   background-color: #dd479c;
+   transform: scale(1.1);
+   transition: all 0.2s ease-in-out;
+ }
+ 
+ .google {
+   background-color: #dd4b39;
+ }
+
+ .google:hover{
+   background-color: #f26351;
+   transform: scale(1.1);
+   transition: all 0.2s ease-in-out;
+
+ }
+
+ p {
+   float: right;
+   font-size: small;
+ }
+ p a {
+   color: #000;
+   font-size: medium;
+ }
+ p a:hover {
+   color: blueviolet;
+ }
+
+ 
+ #loginForm p,
+ #registerForm p {
+   margin-bottom: 0;
+ }
+ .fa-arrow-left{
+   color: #000;
+ }
+ .fa-arrow-left:hover{
+   color: #f26351;
+   transform: scale(1.1);
+   transition: all 0.2s ease-in-out;
+ }
+   </style>
+</head>
+<body>
+    <div id="registerForm">
+        <form action="../auth/sulydk.php" method="GET">
+            <a href="home.php"><i class="fa fa-arrow-left"></i></a>
+            <h1>Đăng Ký</h1>
+            <label for="username">Tên đăng nhập:</label>
+            <div class="form-group">
+                <input type="text" id="username" name="username" required placeholder="Nhập tên đăng nhập của bạn"><i class="fa fa-user-o"></i>
+            </div>
+            <label for="email">Email:</label>
+            <div class="form-group">
+                <input type="email" required name="email" placeholder="Nhập email của bạn"><i class="fa fa-envelope-o"></i>
+            </div>
+            <label for="username">địa chỉ:</label>
+            <div class="form-group">
+                <input type="text" id="username" name="diachi" required placeholder="Nhập địa chỉ của bạn"><i class="fa fa-user-o"></i>
+            </div>
+            <label for="sdt">Số điện thoại:</label>
+            <div class="form-group">
+                <input type="tel" name="sdt" required placeholder="Nhập SĐT của bạn"> <i class="fa fa-phone"></i>
+            </div>
+                <label for="password">Mật khẩu:</label>
+                <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="Nhập mật khẩu của bạn"><i class="fa fa-eye" onclick="togglePassword()"></i>
+            </div>
+                <label for="password">Nhập lại mật khẩu:</label>
+                <div class="form-group">
+                <input type="password" id="password" placeholder="Nhập lại mật khẩu của bạn"><i class="fa fa-eye" onclick="togglePassword()"></i>
+            </div>
+                <input type="submit" value="Đăng Ký">
+                <hr>
+                <center><font size = "4">Hoặc đăng nhập bằng</font></center>
+                <br>
+                <div class="login-buttons">
+                    <button class="facebook">
+                    <i class="fa fa-facebook-f"></i> 
+                    </button>
+                    <button class="instagram">
+                    <i class="fa fa-instagram"></i> 
+                    </button>
+                    <button class="google">
+                    <i class="fa fa-google"></i> 
+                    </button>
+                </div>
+                <br><br>
+                <p>Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+            </form>
+    </div>
+</body>
+</html>

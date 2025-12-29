@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng</title>
+
+  <style>
+    /* Style for customer information */
+.customer-info-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    width: 50%;
+    margin: auto;
+}
+
+.customer-info-container h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Style for order summary */
+.order-summary-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    width: 50%;
+    margin: auto;
+    text-align: right;
+}
+
+.order-summary-container h2 {
+    margin-bottom: 20px;
+}
+
+#orderSummary {
+    margin-bottom: 16px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.order-item img {
+    max-width: 50px;
+    margin-right: 8px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Style for payment method form */
+.payment-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    width: 50%;
+    margin: auto;
+}
+
+.payment-container h2 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    gap: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.payment-fields {
+    display: none;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+
+
+  </style>
+</head>
+
+<body>
+  <div class="checkout-container">
+    <div class="customer-info-container">
+      <form id="customerInfoForm">
+        <h2>Thông tin giao hàng</h2>
+        <table>
+            <tr>
+                <td><label for="name">Tên khách hàng:</label></td>
+                <td><input type="text" id="name" name="name" required></td>
+            </tr>
+            <tr>
+                <td><label for="phone">Số điện thoại:</label></td>
+                <td><input type="tel" id="tel" name="tel"required></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td><label for="address">Địa chỉ:</label></td>
+                <td><input type="text" id="address" name="address" required></td>
+            </tr>
+        </table>
+      </form>
+    </div>
+
+    <div class="order-summary-container">
+        <h2>Order Summary</h2>
+        <div id="orderSummary">
+        <!-- Danh sách sản phẩm sẽ được hiển thị ở đây -->
+        </div>
+        <p><strong>Total Quantity:</strong> <span id="totalQuantity">0</span></p>
+        <p><strong>Total Price:</strong> <span id="totalPrice">0 VNĐ</span></p>
+    </div>
+
+    <div class="payment-container">
+        <h2>Payment Method</h2>
+        <form id="paymentForm">
+            <label for="paymentMethod">Select Payment Method:</label>
+            <select id="paymentMethod" name="paymentMethod" required>
+                <option value="creditCard">Credit Card</option>
+                <option value="paypal">PayPal</option>
+            </select>
+
+            <div id="creditCardFields" class="payment-fields">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" name="cardNumber" required>
+
+                <label for="expiryDate">Expiry Date:</label>
+                <input type="text" id="expiryDate" name="expiryDate" required>
+            </div>
+
+            <div id="paypalFields" class="payment-fields">
+                <label for="paypalEmail">PayPal Email:</label>
+                <input type="email" id="paypalEmail" name="paypalEmail" required>
+            </div>
+        </form>
+    </div>
+    <button id="proceedToPaymentBtn" type="submit">Proceed to Payment</button>
+
+  </div>
+</body>
+</html>
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    var customerInfoForm = document.getElementById('customerInfoForm');
+
+    customerInfoForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Lấy giá trị từ form
+        var customerName = document.getElementById('customerName').value;
+        var phoneNumber = document.getElementById('phoneNumber').value;
+        var email = document.getElementById('email').value;
+        var address = document.getElementById('address').value;
+
+        // Thực hiện xử lý dữ liệu tại đây, ví dụ: hiển thị thông báo
+        alert('Customer Information:\nName: ' + customerName + '\nPhone Number: ' + phoneNumber + '\nEmail: ' + email + '\nAddress: ' + address);
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    var orderSummaryContainer = document.querySelector('.order-summary-container');
+    var orderSummary = document.getElementById('orderSummary');
+    var totalQuantityElement = document.getElementById('totalQuantity');
+    var totalPriceElement = document.getElementById('totalPrice');
+
+    // Giả sử danh sách sản phẩm được lấy từ server hoặc cơ sở dữ liệu
+    var productList = [
+        { name: 'Product 1', quantity: 2, price: 10000, image: 'product1.jpg' },
+        { name: 'Product 2', quantity: 1, price: 15000, image: 'product2.jpg' },
+        // Thêm các sản phẩm khác nếu cần
+    ];
+
+    // Hiển thị danh sách sản phẩm
+    productList.forEach(function(product) {
+        var productItem = document.createElement('div');
+        productItem.classList.add('order-item');
+
+        var productImage = document.createElement('img');
+        productImage.src = product.image;
+        productItem.appendChild(productImage);
+
+        var productDetails = document.createElement('div');
+        var productName = document.createElement('p');
+        productName.textContent = product.name;
+        productDetails.appendChild(productName);
+
+        var productQuantity = document.createElement('p');
+        productQuantity.textContent = 'Quantity: ' + product.quantity;
+        productDetails.appendChild(productQuantity);
+
+        var productPrice = document.createElement('p');
+        productPrice.textContent = 'Price: ' + (product.price * product.quantity).toLocaleString() + ' VNĐ';
+        productDetails.appendChild(productPrice);
+
+        productItem.appendChild(productDetails);
+        orderSummary.appendChild(productItem);
+    });
+
+    // Tính tổng số lượng và tổng giá tiền
+    var totalQuantity = productList.reduce(function(acc, product) {
+        return acc + product.quantity;
+    }, 0);
+
+    var totalPrice = productList.reduce(function(acc, product) {
+        return acc + (product.price * product.quantity);
+    }, 0);
+
+    // Hiển thị tổng số lượng và tổng giá tiền
+    totalQuantityElement.textContent = totalQuantity;
+    totalPriceElement.textContent = totalPrice.toLocaleString() + ' VNĐ';
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    var paymentForm = document.getElementById('paymentForm');
+    var creditCardFields = document.getElementById('creditCardFields');
+    var paypalFields = document.getElementById('paypalFields');
+    var paymentMethodSelect = document.getElementById('paymentMethod');
+
+    // Hiển thị các trường tương ứng với phương thức thanh toán được chọn
+    paymentMethodSelect.addEventListener('change', function() {
+        var selectedMethod = paymentMethodSelect.value;
+
+        // Ẩn tất cả các trường thanh toán
+        creditCardFields.style.display = 'none';
+        paypalFields.style.display = 'none';
+
+        // Hiển thị trường thanh toán tương ứng với phương thức đã chọn
+        if (selectedMethod === 'creditCard') {
+            creditCardFields.style.display = 'block';
+        } else if (selectedMethod === 'paypal') {
+            paypalFields.style.display = 'block';
+        }
+    });
+
+    // Xử lý sự kiện khi form được submit
+    paymentForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Lấy giá trị từ form
+        var selectedMethod = paymentMethodSelect.value;
+        var cardNumber = document.getElementById('cardNumber').value;
+        var expiryDate = document.getElementById('expiryDate').value;
+        var paypalEmail = document.getElementById('paypalEmail').value;
+
+        // Thực hiện xử lý dữ liệu tại đây, ví dụ: hiển thị thông báo
+        var message = 'Selected Payment Method: ' + selectedMethod;
+        if (selectedMethod === 'creditCard') {
+            message += '\nCard Number: ' + cardNumber + '\nExpiry Date: ' + expiryDate;
+        } else if (selectedMethod === 'paypal') {
+            message += '\nPayPal Email: ' + paypalEmail;
+        }
+        alert(message);
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    var proceedToPaymentBtn = document.getElementById('proceedToPaymentBtn');
+    var customerInfoForm = document.getElementById('customerInfoForm');
+    var paymentForm = document.getElementById('paymentForm');
+
+    proceedToPaymentBtn.addEventListener('click', function() {
+        // Kiểm tra xem các trường thông tin giao hàng đã điền đầy đủ chưa
+        if (validateCustomerInfo()) {
+            // Kiểm tra xem các trường order summary đã được tạo động hay chưa (thực tế có thể kiểm tra nhiều điều khác nếu cần)
+            if (document.getElementById('orderSummary').hasChildNodes()) {
+                // Kiểm tra xem các trường phương thức thanh toán đã điền đầy đủ chưa
+                if (validatePaymentInfo()) {
+                    // Nếu tất cả đều hợp lệ, bạn có thể thực hiện các bước tiếp theo, ví dụ chuyển hướng đến trang thanh toán
+                    alert('Proceeding to Payment...');
+                    // window.location.href = 'payment.html'; // Chuyển hướng đến trang thanh toán
+                } else {
+                    alert('Please fill in the payment information.');
+                }
+            } else {
+                alert('Order summary is empty.');
+            }
+        } else {
+            alert('Please fill in the customer information.');
+        }
+    });
+
+    // Hàm kiểm tra thông tin giao hàng
+    function validateCustomerInfo() {
+        // Thực hiện kiểm tra tùy thuộc vào yêu cầu cụ thể của bạn
+        var name = document.getElementById('customerName').value;
+        var phone = document.getElementById('phoneNumber').value;
+        var email = document.getElementById('email').value;
+        var address = document.getElementById('address').value;
+
+        return name && phone && email && address;
+    }
+
+    // Hàm kiểm tra thông tin thanh toán
+    function validatePaymentInfo() {
+        // Thực hiện kiểm tra tùy thuộc vào yêu cầu cụ thể của bạn
+        var selectedMethod = document.getElementById('paymentMethod').value;
+
+        if (selectedMethod === 'creditCard') {
+            var cardNumber = document.getElementById('cardNumber').value;
+            var expiryDate = document.getElementById('expiryDate').value;
+            return cardNumber && expiryDate;
+        } else if (selectedMethod === 'paypal') {
+            var paypalEmail = document.getElementById('paypalEmail').value;
+            return paypalEmail;
+        }
+
+        return false;
+    }
+});
+
+
+</script>

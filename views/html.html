@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+
+.container {
+  position: relative;
+}
+
+.add-product-button {
+  background-color: #4caf50;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-product-window {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+input,
+button {
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+button {
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+        </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Add Product Window</title>
+</head>
+<body>
+  <div class="container">
+    <button id="openAddProductWindow" class="add-product-button">Thêm sản phẩm</button>
+
+    <!-- Add Product Window -->
+    <div class="add-product-window" id="addProductWindow">
+      <span class="close-button" id="closeAddProductWindow">&times;</span>
+      <h2>Thêm sản phẩm</h2>
+
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="productName">Tên sản phẩm:</label>
+          <input type="text" id="productName" name="productName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="productImage">Ảnh sản phẩm:</label>
+          <input type="file" id="productImage" name="productImage" accept="image/*" required>
+        </div>
+
+        <div class="form-group">
+          <label for="productPrice">Giá sản phẩm:</label>
+          <input type="text" id="productPrice" name="productPrice" required>
+        </div>
+
+        <div class="form-group">
+          <button type="submit">Thêm sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rest of your website content -->
+
+  <script>
+    document.getElementById('openAddProductWindow').addEventListener('click', function () {
+      document.getElementById('addProductWindow').style.display = 'block';
+    });
+
+    document.getElementById('closeAddProductWindow').addEventListener('click', function () {
+      document.getElementById('addProductWindow').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
